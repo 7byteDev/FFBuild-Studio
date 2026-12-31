@@ -13,7 +13,7 @@ Developer: **Özgür Ulusoy** · [7byte.dev](https://7byte.dev/) · [GitHub orga
 Extract the release ZIP, then run:
 
 ```bash
-cd FFBuild-Studio-Independent
+cd FFBuild-Studio
 chmod +x install.sh ffbuild
 ./install.sh
 ```
