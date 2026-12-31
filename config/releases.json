@@ -1,0 +1,38 @@
+{
+  "9.1": {
+    "url": "https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz",
+    "sha256": "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433",
+    "profiles": {
+      "essentials": "supported-flags",
+      "full": "supported-flags",
+      "nonfree": "supported-flags"
+    }
+  },
+  "9.0.3": {
+    "url": "https://ffmpeg.org/releases/ffmpeg-9.0.3.tar.xz",
+    "sha256": "ca9648b3add91f598ae8fecdddc18d8e58adc210efff22fd14a3ed39664aa7da",
+    "profiles": {
+      "essentials": "supported-flags",
+      "full": "Selected FFmpeg release cannot implement this exact profile: --enable-libastcenc. Choose a newer compatible version; no feature was silently dropped.",
+      "nonfree": "Selected FFmpeg release cannot implement this exact profile: --enable-libastcenc, --enable-libfdk-xhe-aac. Choose a newer compatible version; no feature was silently dropped."
+    }
+  },
+  "8.1.4": {
+    "url": "https://ffmpeg.org/releases/ffmpeg-8.1.4.tar.xz",
+    "sha256": "8155bdaf6640bfcec206d543a152832d1737a225eb64edf7d9e4f912f0f04bac",
+    "profiles": {
+      "essentials": "supported-flags",
+      "full": "Selected FFmpeg release cannot implement this exact profile: --enable-libastcenc. Choose a newer compatible version; no feature was silently dropped.",
+      "nonfree": "Selected FFmpeg release cannot implement this exact profile: --enable-libastcenc, --enable-libfdk-xhe-aac. Choose a newer compatible version; no feature was silently dropped."
+    }
+  },
+  "8.0.4": {
+    "url": "https://ffmpeg.org/releases/ffmpeg-8.0.4.tar.xz",
+    "sha256": "4ac09a40b68b0d5328c195b264ed92021d821bfc26dfba80c3be25c47aec2e3a",
+    "profiles": {
+      "essentials": "supported-flags",
+      "full": "Selected FFmpeg release cannot implement this exact profile: --enable-libastcenc, --enable-libopencolorio, --enable-libsvtjpegxs. Choose a newer compatible version; no feature was silently dropped.",
+      "nonfree": "Selected FFmpeg release cannot implement this exact profile: --enable-libastcenc, --enable-libopencolorio, --enable-libsvtjpegxs, --enable-libfdk-xhe-aac, --enable-libmpeghdec. Choose a newer compatible version; no feature was silently dropped."
+    }
+  }
+}

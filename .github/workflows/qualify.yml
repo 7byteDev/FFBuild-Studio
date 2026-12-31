@@ -1,0 +1,32 @@
+name: Docker qualification (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'Profile to qualify (no artifact publication)'
+        required: true
+        type: choice
+        options:
+          - essentials
+          - full
+          - nonfree
+      version:
+        description: 'Locked FFmpeg release'
+        required: true
+        default: '9.1'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22.x'
+      - uses: docker/setup-buildx-action@v3
+      - run: make build
+      - name: Run qualification
+        env:
+          PROFILE: ${{ inputs.profile }}
+          VERSION: ${{ inputs.version }}
+        run: ./ffbuild --workspace "$RUNNER_TEMP/ffstudio" build --version "$VERSION" --profile "$PROFILE" --jobs 2 --yes

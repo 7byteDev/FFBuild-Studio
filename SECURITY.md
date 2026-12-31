@@ -1,7 +1,3 @@
-# Security policy
+# Security
 
-This is a development preview. Only the latest published source revision will be supported initially.
-
-Report private vulnerabilities through the repository's GitHub Security Advisories after publication, or developer contact information at https://7byte.dev/. Do not post secrets, tokens, proprietary source or sensitive logs publicly.
-
-FFBuild Studio invokes Docker and upstream build scripts. Treat Docker access as privileged and run on a trusted dedicated build host. Review custom overlays before executing. Use secure TLS, verified pins and a least-privilege environment. No automatic GPU driver installation, group membership changes, Docker removal or TLS bypass.
+No privileged build containers or Docker socket mounts. HTTPS archives are verified against explicit SHA-256 pins; signed APT repositories supply distro packages. The installer does not remove existing Docker installations or automatically modify Docker access groups. Supply-chain and ABI hardening remain qualification tasks. Report vulnerabilities privately via https://7byte.dev/. Do not include registry credentials, secrets or tokens in reports.

@@ -1,0 +1,141 @@
+{
+  "essential": [
+    "libaom",
+    "libass",
+    "libfreetype",
+    "libfribidi",
+    "libharfbuzz",
+    "libmp3lame",
+    "libopus",
+    "libvorbis",
+    "libx264",
+    "libx265",
+    "libvpx",
+    "libwebp",
+    "libzimg",
+    "libsrt",
+    "libssh",
+    "libdav1d",
+    "libsvtav1",
+    "openssl",
+    "libfontconfig"
+  ],
+  "full": [
+    "chromaprint",
+    "frei0r",
+    "ladspa",
+    "lcms2",
+    "libaribb24",
+    "libaribcaption",
+    "libastcenc",
+    "libbluray",
+    "libbs2b",
+    "libcaca",
+    "libcdio",
+    "libcodec2",
+    "libdav1d",
+    "libdavs2",
+    "libdvdnav",
+    "libdvdread",
+    "libflite",
+    "libilbc",
+    "libjxl",
+    "liblc3",
+    "liblcevc-dec",
+    "liblensfun",
+    "libmodplug",
+    "libmysofa",
+    "liboapv",
+    "libopencolorio",
+    "libplacebo",
+    "libqrencode",
+    "libquirc",
+    "librabbitmq",
+    "librav1e",
+    "librist",
+    "libshine",
+    "libsnappy",
+    "libsoxr",
+    "libsvtav1",
+    "libsvtjpegxs",
+    "libtwolame",
+    "libuavs3d",
+    "libvvenc",
+    "libxavs2",
+    "libxevd",
+    "libxeve",
+    "libzvbi",
+    "opencl",
+    "vulkan",
+    "whisper"
+  ],
+  "nonfree": [
+    "libfdk-aac",
+    "libfdk-xhe-aac",
+    "libmpeghdec"
+  ],
+  "hardware": [
+    "amf",
+    "cuda",
+    "cuvid",
+    "d3d11va",
+    "d3d12va",
+    "dxva2",
+    "libvpl",
+    "nvdec",
+    "nvenc",
+    "vaapi"
+  ],
+  "verification": {
+    "amf": [
+      "CONFIG_AMF",
+      "CONFIG_H264_AMF_ENCODER",
+      "CONFIG_HEVC_AMF_ENCODER",
+      "CONFIG_AV1_AMF_ENCODER"
+    ],
+    "cuda": [
+      "CONFIG_CUDA"
+    ],
+    "cuvid": [
+      "CONFIG_CUVID",
+      "CONFIG_H264_CUVID_DECODER",
+      "CONFIG_HEVC_CUVID_DECODER"
+    ],
+    "d3d11va": [
+      "CONFIG_D3D11VA"
+    ],
+    "d3d12va": [
+      "CONFIG_D3D12VA"
+    ],
+    "dxva2": [
+      "CONFIG_DXVA2"
+    ],
+    "libvpl": [
+      "CONFIG_LIBVPL",
+      "CONFIG_H264_QSV_ENCODER",
+      "CONFIG_HEVC_QSV_ENCODER",
+      "CONFIG_AV1_QSV_ENCODER"
+    ],
+    "nvdec": [
+      "CONFIG_NVDEC",
+      "CONFIG_H264_NVDEC_HWACCEL",
+      "CONFIG_HEVC_NVDEC_HWACCEL"
+    ],
+    "nvenc": [
+      "CONFIG_NVENC",
+      "CONFIG_H264_NVENC_ENCODER",
+      "CONFIG_HEVC_NVENC_ENCODER",
+      "CONFIG_AV1_NVENC_ENCODER"
+    ],
+    "vaapi": [
+      "CONFIG_VAAPI",
+      "CONFIG_H264_VAAPI_ENCODER",
+      "CONFIG_HEVC_VAAPI_ENCODER"
+    ]
+  },
+  "not_applicable_linux": [
+    "d3d11va",
+    "d3d12va",
+    "dxva2"
+  ]
+}

@@ -1,56 +1,21 @@
 # Roadmap
 
-## v0.1.0-alpha — implemented
+## Alpha
 
-- [x] Multilingual CLI and bootstrap
-- [x] Dynamic branches >= 8.0
-- [x] OS/architecture/linkage matrix
-- [x] Optional archive label; original names by default
-- [x] BtbN job adapter, offline plan and source audit
-- [x] Exact 47 extra Full capabilities and ten GPU components
-- [x] Compiled evidence, mandatory verification, quarantine
-- [x] Basic runtime inventory and opt-in GPU test
-- [x] Per-target logs, manifests, SHA-256, history
-- [x] Overlay API and pinned-source starter recipe generator
-- [x] Mocked tests and CI
-- [ ] Real Docker job qualification
+Independent Go TUI and Docker build engine, Linux AMD64, three profiles, locked releases and source recipes, strict compile-time audit, session history, checksums.
 
-## v0.2 — library qualification sprint
+## Next qualification blockers
 
-For each historical gap run a current BtbN recipe scan, determine compatible FFmpeg releases, implement missing/disabled recipe or source patch, compile per target and add evidence. Reuse supported existing recipes where possible.
+1. Complete real Essentials 9.1 build in clean Linux AMD64 Docker.
+2. Complete Full and correct recipe/compiler issues.
+3. Complete Full + NonFree, FDK 3.0 and MPEG-H.
+4. Run physical NVIDIA, AMD, Intel GPU tests.
+5. Test deployment ABI and explore older glibc compatible toolchains.
+6. Pin Docker base digest and distribution package snapshots; verify upstream signatures.
+7. Collect license notices/SBOM for redistributable artifacts.
+8. Qualify fully static linkage across every dependency.
+9. Add Linux ARM64 with explicit capability/architecture compatibility.
+10. Implement independent Windows AMD64/ARM64 cross-toolchains and D3D/DXVA.
+11. Add multi-target builds, optional vendor SDK inputs, reviewed release updates and release CI.
 
-- [ ] ladspa
-- [ ] lcms2
-- [ ] libastcenc
-- [ ] libbs2b
-- [ ] libcaca
-- [ ] libcdio
-- [ ] libcodec2
-- [ ] libflite
-- [ ] libilbc
-- [ ] liblc3
-- [ ] liblensfun
-- [ ] libmodplug
-- [ ] libmysofa
-- [ ] libopencolorio
-- [ ] libqrencode
-- [ ] libquirc
-- [ ] librabbitmq
-- [ ] libshine
-- [ ] libsvtjpegxs
-- [ ] libxevd
-- [ ] libxeve
-- [ ] whisper on each supported version/target
-- [ ] Refresh the 25 previously observed features and qualify baseline libraries.
-- [ ] Qualify hardware registry on real target GPUs and document platform exceptions.
-
-The list is a historical gap backlog, not a claim all 22 are missing from current upstream. Milestone complete only with compiled audit and target runtime evidence. No fake PASS.
-
-## v0.3 — production operations
-
-- [ ] Version-pinned dependency lock and base image digests, source SBOM/attestations
-- [ ] Reduced-size Essentials variant instead of current minimum-feature baseline
-- [ ] Job scheduling, safe reusable download cache, resume of proven stages
-- [ ] GPU qualification for AV1, decoding and filter pipelines
-- [ ] Signed release archives, reproducible build investigation
-- [ ] Optional richer Go/Bubble Tea TUI; keep Bash CLI and noninteractive mode
+Only mark a target/profile qualified after actual compilation, audit and documented runtime checks.

@@ -1,0 +1,32 @@
+███████╗███████╗   FF BUILD STUDIO
+██╔════╝██╔════╝   Independent FFmpeg Docker Build Engine
+█████╗  █████╗     7byte.dev / interactive CLI
+██╔══╝  ██╔══╝     0.2.0-alpha
+██║     ██║
+╚═╝     ╚═╝
+──────────────────────────────────────────────────────────────────────────────────────────────────────────
+● CHECK REQUIRED  Debian GNU/Linux 13 (trixie)  /  amd64
+
+MAIN MENU
+
+[1]  New FFmpeg Build                                                  ✓   │  SYSTEM CHECK
+     Start interactive build wizard                                        │  Linux host                OK
+                                                                           │  Docker CLI              FAIL
+[2]  System Check & Repair                                                 │  Docker daemon           FAIL
+     Verify Docker and repair prerequisites                                │  Docker Buildx           FAIL
+                                                                           │  Build context             OK
+[3]  Build Presets                                                         │  Release catalog           OK
+     Load a streaming configuration                                        │  Registry / sourc… NOT TESTED
+                                                                           │
+[4]  Build History & Artifacts                                             │  Build host
+     Inspect recorded builds                                               │  Debian GNU/Linux 13 (trixie)
+                                                                           │  Architecture
+[5]  Cache & Workspace                                                     │  amd64
+     View workspace and Docker cache                                       │  Disk / RAM
+                                                                           │  3.9 GiB free
+[6]  Library Sources                                                       │  9.7 GiB
+     Inspect pinned upstream sources                                       │
+                                                                           │
+                                                                           │
+──────────────────────────────────────────────────────────────────────────────────────────────────────────
+↑ ↓ Navigate · Enter Select · Esc Back · Ctrl+C Quit

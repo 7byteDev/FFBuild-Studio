@@ -1,0 +1,477 @@
+{
+  "libaom": {
+    "packages": [
+      "libaom-dev"
+    ],
+    "method": "apt"
+  },
+  "libass": {
+    "packages": [
+      "libass-dev"
+    ],
+    "method": "apt"
+  },
+  "libfreetype": {
+    "packages": [
+      "libfreetype-dev"
+    ],
+    "method": "apt"
+  },
+  "libfribidi": {
+    "packages": [
+      "libfribidi-dev"
+    ],
+    "method": "apt"
+  },
+  "libharfbuzz": {
+    "packages": [
+      "libharfbuzz-dev"
+    ],
+    "method": "apt"
+  },
+  "libmp3lame": {
+    "packages": [
+      "libmp3lame-dev"
+    ],
+    "method": "apt"
+  },
+  "libopus": {
+    "packages": [
+      "libopus-dev"
+    ],
+    "method": "apt"
+  },
+  "libvorbis": {
+    "packages": [
+      "libvorbis-dev"
+    ],
+    "method": "apt"
+  },
+  "libx264": {
+    "packages": [
+      "libx264-dev"
+    ],
+    "method": "apt"
+  },
+  "libx265": {
+    "packages": [
+      "libx265-dev"
+    ],
+    "method": "apt"
+  },
+  "libvpx": {
+    "packages": [
+      "libvpx-dev"
+    ],
+    "method": "apt"
+  },
+  "libwebp": {
+    "packages": [
+      "libwebp-dev"
+    ],
+    "method": "apt"
+  },
+  "libzimg": {
+    "packages": [
+      "libzimg-dev"
+    ],
+    "method": "apt"
+  },
+  "libsrt": {
+    "packages": [
+      "libsrt-openssl-dev"
+    ],
+    "method": "apt"
+  },
+  "libssh": {
+    "packages": [
+      "libssh-dev"
+    ],
+    "method": "apt"
+  },
+  "libdav1d": {
+    "packages": [
+      "libdav1d-dev"
+    ],
+    "method": "apt"
+  },
+  "libsvtav1": {
+    "packages": [
+      "libsvtav1enc-dev"
+    ],
+    "method": "apt"
+  },
+  "openssl": {
+    "packages": [
+      "libssl-dev"
+    ],
+    "method": "apt"
+  },
+  "libfontconfig": {
+    "packages": [
+      "libfontconfig1-dev"
+    ],
+    "method": "apt"
+  },
+  "chromaprint": {
+    "packages": [
+      "libchromaprint-dev"
+    ],
+    "method": "apt"
+  },
+  "frei0r": {
+    "packages": [
+      "frei0r-plugins-dev"
+    ],
+    "method": "apt"
+  },
+  "ladspa": {
+    "packages": [
+      "ladspa-sdk"
+    ],
+    "method": "apt"
+  },
+  "lcms2": {
+    "packages": [
+      "liblcms2-dev"
+    ],
+    "method": "apt"
+  },
+  "libaribb24": {
+    "packages": [
+      "libaribb24-dev"
+    ],
+    "method": "apt"
+  },
+  "libbluray": {
+    "packages": [
+      "libbluray-dev"
+    ],
+    "method": "apt"
+  },
+  "libbs2b": {
+    "packages": [
+      "libbs2b-dev"
+    ],
+    "method": "apt"
+  },
+  "libcaca": {
+    "packages": [
+      "libcaca-dev"
+    ],
+    "method": "apt"
+  },
+  "libcdio": {
+    "packages": [
+      "libcdio-paranoia-dev",
+      "libcdio-dev"
+    ],
+    "method": "apt"
+  },
+  "libcodec2": {
+    "packages": [
+      "libcodec2-dev"
+    ],
+    "method": "apt"
+  },
+  "libdvdnav": {
+    "packages": [
+      "libdvdnav-dev"
+    ],
+    "method": "apt"
+  },
+  "libdvdread": {
+    "packages": [
+      "libdvdread-dev"
+    ],
+    "method": "apt"
+  },
+  "libflite": {
+    "packages": [
+      "flite1-dev"
+    ],
+    "method": "apt"
+  },
+  "libjxl": {
+    "packages": [
+      "libjxl-dev"
+    ],
+    "method": "apt"
+  },
+  "liblc3": {
+    "packages": [
+      "liblc3-dev"
+    ],
+    "method": "apt"
+  },
+  "liblensfun": {
+    "packages": [
+      "liblensfun-dev"
+    ],
+    "method": "apt"
+  },
+  "libmodplug": {
+    "packages": [
+      "libmodplug-dev"
+    ],
+    "method": "apt"
+  },
+  "libmysofa": {
+    "packages": [
+      "libmysofa-dev"
+    ],
+    "method": "apt"
+  },
+  "libopencolorio": {
+    "packages": [
+      "libopencolorio-dev"
+    ],
+    "method": "apt"
+  },
+  "libplacebo": {
+    "packages": [
+      "libplacebo-dev",
+      "libshaderc-dev",
+      "glslang-dev",
+      "libvulkan-dev"
+    ],
+    "method": "apt"
+  },
+  "libqrencode": {
+    "packages": [
+      "libqrencode-dev"
+    ],
+    "method": "apt"
+  },
+  "librabbitmq": {
+    "packages": [
+      "librabbitmq-dev"
+    ],
+    "method": "apt"
+  },
+  "librav1e": {
+    "packages": [
+      "librav1e-dev"
+    ],
+    "method": "apt"
+  },
+  "librist": {
+    "packages": [
+      "librist-dev"
+    ],
+    "method": "apt"
+  },
+  "libshine": {
+    "packages": [
+      "libshine-dev"
+    ],
+    "method": "apt"
+  },
+  "libsnappy": {
+    "packages": [
+      "libsnappy-dev"
+    ],
+    "method": "apt"
+  },
+  "libsoxr": {
+    "packages": [
+      "libsoxr-dev"
+    ],
+    "method": "apt"
+  },
+  "libtwolame": {
+    "packages": [
+      "libtwolame-dev"
+    ],
+    "method": "apt"
+  },
+  "libzvbi": {
+    "packages": [
+      "libzvbi-dev"
+    ],
+    "method": "apt"
+  },
+  "opencl": {
+    "packages": [
+      "ocl-icd-opencl-dev",
+      "opencl-headers"
+    ],
+    "method": "apt"
+  },
+  "vulkan": {
+    "packages": [
+      "libvulkan-dev",
+      "libshaderc-dev",
+      "glslang-dev"
+    ],
+    "method": "apt"
+  },
+  "whisper": {
+    "packages": [
+      "libwhisper-dev"
+    ],
+    "method": "apt"
+  },
+  "libfdk-aac": {
+    "method": "source",
+    "source": "fdk3",
+    "force_source": true,
+    "packages": []
+  },
+  "libvpl": {
+    "packages": [
+      "libvpl-dev",
+      "libdrm-dev",
+      "libva-dev"
+    ],
+    "method": "apt"
+  },
+  "vaapi": {
+    "packages": [
+      "libva-dev",
+      "libdrm-dev"
+    ],
+    "method": "apt"
+  },
+  "cuda": {
+    "packages": [
+      "libffmpeg-nvenc-dev"
+    ],
+    "method": "apt",
+    "source": "nvcodec"
+  },
+  "cuvid": {
+    "packages": [
+      "libffmpeg-nvenc-dev"
+    ],
+    "method": "apt",
+    "source": "nvcodec"
+  },
+  "nvdec": {
+    "packages": [
+      "libffmpeg-nvenc-dev"
+    ],
+    "method": "apt",
+    "source": "nvcodec"
+  },
+  "nvenc": {
+    "packages": [
+      "libffmpeg-nvenc-dev"
+    ],
+    "method": "apt",
+    "source": "nvcodec"
+  },
+  "libaribcaption": {
+    "packages": [
+      "libaribcaption-dev"
+    ],
+    "method": "source",
+    "source": "libaribcaption"
+  },
+  "libastcenc": {
+    "packages": [
+      "libastcenc-dev"
+    ],
+    "method": "source",
+    "source": "libastcenc",
+    "force_source": true
+  },
+  "libdavs2": {
+    "packages": [
+      "libdavs2-dev"
+    ],
+    "method": "source",
+    "source": "libdavs2"
+  },
+  "libilbc": {
+    "packages": [
+      "libilbc-dev"
+    ],
+    "method": "source",
+    "source": "libilbc"
+  },
+  "liblcevc-dec": {
+    "packages": [
+      "liblcevc-dec-dev"
+    ],
+    "method": "source",
+    "source": "liblcevc-dec"
+  },
+  "liboapv": {
+    "packages": [
+      "liboapv-dev"
+    ],
+    "method": "source",
+    "source": "liboapv"
+  },
+  "libquirc": {
+    "packages": [
+      "libquirc-dev"
+    ],
+    "method": "source",
+    "source": "libquirc"
+  },
+  "libsvtjpegxs": {
+    "packages": [
+      "libsvtjpegxs-dev"
+    ],
+    "method": "source",
+    "source": "libsvtjpegxs"
+  },
+  "libuavs3d": {
+    "packages": [
+      "libuavs3d-dev"
+    ],
+    "method": "source",
+    "source": "libuavs3d"
+  },
+  "libvvenc": {
+    "packages": [
+      "libvvenc-dev"
+    ],
+    "method": "source",
+    "source": "libvvenc"
+  },
+  "libxavs2": {
+    "packages": [
+      "libxavs2-dev"
+    ],
+    "method": "source",
+    "source": "libxavs2"
+  },
+  "libxevd": {
+    "packages": [
+      "libxevd-dev"
+    ],
+    "method": "source",
+    "source": "libxevd"
+  },
+  "libxeve": {
+    "packages": [
+      "libxeve-dev"
+    ],
+    "method": "source",
+    "source": "libxeve"
+  },
+  "amf": {
+    "packages": [
+      "libamf-dev"
+    ],
+    "method": "source",
+    "source": "amf",
+    "force_source": true
+  },
+  "libfdk-xhe-aac": {
+    "method": "source",
+    "source": "fdk3",
+    "force_source": true,
+    "packages": []
+  },
+  "libmpeghdec": {
+    "method": "source",
+    "source": "libmpeghdec",
+    "packages": [
+      "libmpeghdec-dev"
+    ]
+  }
+}

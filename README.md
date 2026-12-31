@@ -1,166 +1,184 @@
-# FF BUILD STUDIO
+# FFBuild Studio
 
-**All-in-one, Docker-powered FFmpeg build orchestration for Linux and Windows targets.**
+**Independent FFmpeg build orchestration for Docker — 7byte.dev**
 
-Developed by **Özgür Ulusoy · 7byte.dev** · [7byte.dev](https://7byte.dev/)  
-**Release:** v0.1.0-alpha · **License:** MIT (orchestrator source)
+FFBuild Studio compiles FFmpeg from official upstream sources in an isolated Docker environment. Its interactive terminal application is written in **Go**, using **Bubble Tea**, **Lip Gloss** and **Bubbles**. It does not use BtbN scripts or precompiled FFmpeg releases.
 
-> **Development preview:** The orchestration, language selection, build matrix, optional name, strict capability gates, evidence capture, manifests and integration-test fixtures are implemented. A real Docker/FFmpeg compilation against the latest BtbN checkout has not yet been completed. Full-library overlays must still be qualified on real targets; the tool deliberately refuses to certify a build with missing requirements.
+Developer: **Özgür Ulusoy** · [7byte.dev](https://7byte.dev/) · [GitHub organization](https://github.com/7byteDev)
 
-FFBuild Studio wraps the [BtbN / FFmpeg-Builds project](https://github.com/FFmpeg-Builds/FFmpeg-Builds) rather than maintaining another complete cross-compilation toolchain. It offers a colorful terminal workflow and scriptable commands for streaming developers who need consistent, inspectable custom FFmpeg distributions.
-
-## Highlights
-
-- English (default), German and Turkish startup language choice.
-- Linux and WSL2 host detection; installation of missing tools from supported distribution repositories.
-- Docker Engine and Buildx validation. No automatic removal of Docker or modification of existing users/groups.
-- Dynamically discover supported FFmpeg release branches **8.0 and newer**; optional development master.
-- Build Linux, Windows, AMD64 or ARM64, individually or as a matrix.
-- Essentials, Full, Full + NonFree, and optional LGPL profile.
-- Static or shared outputs, optional debug symbols, and **optional custom build name**.
-- Hardware support required in every profile where applicable: AMD AMF, NVIDIA CUDA/CUVID/NVDEC/NVENC, Intel oneVPL/QSV, VAAPI and Windows DirectX acceleration.
-- Full profile adds the exact **47 requested libraries/features** to its baseline.
-- Pre-build recipe discovery, post-build verification against actual FFmpeg configuration files, per-target logs, SHA-256 checksums and machine-readable manifests.
-- BtbN recipe/patch overlay API for custom dependencies, with pinned-source starter generation.
-- Non-interactive CLI, local history, runtime binary inspection and opt-in GPU smoke tests.
+> **v0.2.0-alpha — Linux AMD64 qualification release.** The Go interface, build engine, source recipes and strict verification are implemented. A complete Docker build of all dependencies has not yet been executed in development. Do not deploy an unverified build as a production release.
 
 ## Quick start
 
-Download or clone this repository after publishing it. Run from the repository root on a supported Linux host.
+Extract the release ZIP, then run:
 
-~~~bash
+```bash
+cd FFBuild-Studio-Independent
 chmod +x install.sh ffbuild
 ./install.sh
-~~~
+```
 
-Select the language first. The installer checks prerequisites, offers to install missing requirements and validates Docker access before opening the menu. To check without modifying the host:
+The release contains compiled Go host executables for Linux AMD64 and ARM64. The first language selector is the actual Go TUI, even without Go installed. A Git source-only checkout installs/uses Go >= 1.22 and builds the interface.
 
-~~~bash
-./install.sh --check --lang en
-~~~
+The installer detects the Linux distribution and architecture, offers English (default), German and Turkish, checks and installs Docker/Buildx as needed, and verifies Docker access. Existing Docker installations and group memberships are preserved.
 
-For an existing functioning Docker environment:
-
-~~~bash
+```bash
 ./ffbuild
-~~~
-
-If Docker or Buildx is unavailable in the enabled repositories, the installer exits with instructions instead of claiming success. It never adds users to the Docker group, downloads unverified installer scripts, or removes existing software.
-
-## CLI and build matrix
-
-~~~bash
-./ffbuild sync
+./ffbuild --lang de
+./ffbuild doctor
 ./ffbuild versions
+```
 
-# Inspect a build plan; no Docker compile or network action
-./ffbuild plan --version 8.1 --os multi --arch both --profile full
+## Main menu
 
-# Check whether upstream recipes declare the requested libraries
-./ffbuild audit --version 8.1 --os linux --arch amd64 --profile full
+- **New FFmpeg Build** — version, OS, architecture, profile, linkage, custom name, debug symbols and confirmation.
+- **System Check & Repair** — actual host and Docker checks.
+- **Build Presets** — Essentials, Full or Full + NonFree.
+- **Build History & Artifacts** — review saved sessions.
+- **Cache & Workspace** — inspect storage and Docker cache without automatic deletion.
+- **Library Sources** — recipe catalog and source lock.
+- **Change language / Exit**
 
-# Actual strict build; success requires compiled capability evidence
-./ffbuild build --version 8.1 --os linux --arch amd64 --profile full
-
-# Optional custom name; omit --name to preserve original BtbN archive names
-./ffbuild --yes build --version 8.1 --os linux --arch amd64 \
-  --profile full --link static --name medusa-ffmpeg
-~~~
-
-Use **./ffbuild --help** for all options. The example branch is illustrative: use versions to see what the checked-out upstream supports.
-
-| Target | AMD64 | ARM64 |
-| --- | --- | --- |
-| Linux | linux64 | linuxarm64 |
-| Windows | win64 | winarm64 if present in the selected BtbN checkout |
-
-The actual set of usable variants is validated against the upstream checkout. Multi OS and Both expand into a matrix; jobs are independent and each has its own evidence and status.
+Use arrow keys, Enter, Esc or numeric shortcuts. A Linux host is required; Windows hosts can use a properly configured WSL2 environment.
 
 ## Build profiles
 
-| Profile | Requested baseline | Additional requirements | BtbN engine |
-| --- | --- | --- | --- |
-| Essentials | Common streaming libraries (including x264/x265) | Hardware policy | GPL |
-| Full | Essentials | All 47 additional capabilities + hardware | GPL |
-| Full + NonFree | Full | FDK-AAC + hardware | NonFree |
-| LGPL | Common baseline without x264/x265 | Hardware policy | LGPL |
-
-**Essentials is a minimum capability profile in this alpha**, not yet a strictly size-minimized custom variant; upstream may compile additional GPL libraries. The Full profile is more stringent than the stock BtbN GPL profile. Every required library must be detected after the build. If upstream does not supply a recipe, a reviewed overlay is required. A newer FFmpeg release may expose integrations not available in an older one; unsupported combinations are never silently described as Full.
-
-See [Capability policy](docs/CAPABILITIES.md) for the complete library list and platform exception rules, and [Hardware](docs/GPU.md) for Intel, AMD and NVIDIA runtime workflow.
-
-## Optional custom name
-
-In the interactive wizard, leave the **Custom build name** prompt empty for the standard BtbN filenames. For CI, simply omit **--name**.
-
-| Input | Result example |
+| Profile | Mandatory requirements |
 | --- | --- |
-| No name | ffmpeg-n8.1-…-linux64-gpl-8.1.tar.xz (exact upstream name retained) |
-| --name medusa-ffmpeg | medusa-ffmpeg-n8.1-…-linux64-gpl-8.1.tar.xz |
+| Essentials | 19 baseline streaming-related libraries + applicable GPU support |
+| Full | Essentials + all 47 requested features (duplicates deduplicated) + applicable GPU support |
+| Full + NonFree | Full + FDK-AAC, FDK xHE-AAC, Fraunhofer MPEG-H decoder + applicable GPU support |
 
-Custom names are limited to safe characters (letters, digits, dot, underscore, hyphen, maximum 64). The original binary names (ffmpeg, ffprobe, ffmpeg.exe) and the upstream FFmpeg version string are unchanged. The manifest records the optional custom name explicitly.
+The 47-feature list and 10 hardware APIs are in [config/policy.json](config/policy.json). A missing required feature fails the build. DeckLink requires a separately provided proprietary Blackmagic SDK and is not included in this alpha. CUDA NVCC/SDK filters are not included; CUDA driver API, NVENC, NVDEC and CUVID are required. NonFree is not a claim that all proprietary SDKs are bundled.
 
-## Strict verification and outputs
+### Target support
 
-A completed compiler process alone is not success. FFBuild Studio captures actual **config.h, config_components.h, config.mak** and the FFmpeg source revision before upstream cleanup; then independently validates the requested policy. Hardware features additionally require relevant encoder/decoder configuration macros.
+| Target | v0.2.0-alpha |
+| --- | --- |
+| Linux AMD64 | Implemented; end-to-end qualification pending |
+| Linux ARM64 | Planned, disabled in TUI |
+| Windows AMD64 | Planned, disabled in TUI |
+| Windows ARM64 | Planned, disabled in TUI |
+| Multi OS | Planned |
 
-- **PASS**: all applicable compile-time requirements verified.
-- **PASS_WITH_EXCEPTIONS**: explicit --allow-platform-exceptions and recorded platform limitations.
-- **FAIL**: missing recipe, failed compilation, missing capability, unsupported adapter, or artifact failure.
-- **PRECHECK_ONLY**: recipe scan has not established compiled availability.
+ARM64 **host** binaries run the Go application, but an AMD64-capable Docker builder is required for the current build target. Emulation is not installed automatically.
 
-A failed compiled audit places existing archives in quarantine instead of publishing them to artifacts. Physical GPU runtime is separate and is never marked tested by a compile-time audit.
+### FFmpeg versions
 
-Default workspace: **~/.local/share/ffbuild-studio/** (or XDG data directory). Use --workspace PATH to change it.
+Official archives for 9.1, 9.0.3, 8.1.4 and 8.0.4 were downloaded and SHA-256 locked. All four have the Essentials configure flags. The exact Full and NonFree profiles require 9.1 in this release; older versions lack required flags (including ASTC). The application rejects them before Docker. Flag availability is not proof of compilation. The source lock validates integrity against the downloaded archive; upstream PGP signatures have not been independently verified.
 
-~~~text
-builds/<name-or-ffmpeg>-<UTC timestamp>-<id>/
-  linux64-gpl/
-    artifacts/                  # verified archives only
-    evidence/
-      recipe-audit.json
-      compiled-audit.json
-      config.h
-      config_components.h
-      config.mak
-      config.log
-      ffmpeg-commit.txt
-    build.log
-    manifest.json
-    SHA256SUMS
-    source/                     # disposable, retained upstream checkout
-    quarantine/                 # only when compiled verification fails
-~~~
+## CLI automation
 
-## Documentation
+```bash
+./ffbuild plan --version 9.1 --profile nonfree --name kastix-ffmpeg
+./ffbuild build --version 9.1 --profile nonfree --name kastix-ffmpeg --yes
+./ffbuild build --version 8.1.4 --profile essentials --yes
+./ffbuild build --version 9.1 --profile full --linkage static-libav --jobs 4 --yes
+./ffbuild --workspace /srv/ffmpeg-builds build --version 9.1 --profile full --yes
+```
 
-- [Installation and supported hosts](docs/INSTALL.md)
-- [How to use the wizard and CLI](docs/HOWTO.md)
-- [Example terminal preview](docs/PREVIEW.md)
-- [Capability policy and gap analysis](docs/CAPABILITIES.md)
-- [Hardware acceleration and runtime tests](docs/GPU.md)
-- [Extending BtbN with library overlays](docs/OVERLAYS.md)
-- [Architecture and security decisions](docs/ARCHITECTURE.md)
-- [Testing and release qualification](docs/TESTING.md)
-- [Roadmap to a production-qualified Full build](docs/ROADMAP.md)
-- [Deutsch: Schnellstart](docs/QUICKSTART.de.md) · [Türkçe: Hızlı başlangıç](docs/QUICKSTART.tr.md)
-- [Publishing to GitHub](docs/REPOSITORY.md)
-- [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
+Shared is the default. Static libav links FFmpeg's own libraries statically; external libraries remain dynamic. Fully static executables are not qualified or advertised.
+
+**Optional custom build name (press Enter for default name)** — a blank value uses a standard independent filename (e.g. ffmpeg-9.1-linux-amd64-full-shared.tar.gz). Enter kastix-ffmpeg to produce kastix-ffmpeg.tar.gz. Each session has its own unique directory.
+
+## Build pipeline
+
+1. Go validates the plan and creates a session.
+2. Docker Buildx provisions the Ubuntu 26.04 build environment.
+3. Download official FFmpeg source; verify SHA-256.
+4. Resolve each required dependency through signed APT repositories or a locked upstream source recipe. ASTC and AMF deliberately use newer source releases. BuildKit caches checksum-verified archives.
+5. Run FFmpeg configure with the required flags; strictly inspect generated CONFIG macros.
+6. Compile, install and audit again; run a CPU encoding smoke test and collect actual encoder/decoder/filter/hwaccel inventories.
+7. Export the Linux bundle and evidence, then package an archive and its SHA-256 checksum only when all checks passed.
+
+A failed build keeps its log and session status. No codec development libraries are installed on the host; no Docker socket or privileged container is used for compilation.
+
+## Outputs
+
+Default workspace: ~/.local/share/ffbuild-studio-independent/
+
+```text
+builds/
+└── kastix-ffmpeg-2026...-123456/
+    ├── build.log
+    ├── session.json
+    ├── kastix-ffmpeg.tar.gz
+    ├── kastix-ffmpeg.tar.gz.sha256
+    └── export/
+        ├── manifest.json
+        ├── bundle/
+        │   ├── ffmpeg
+        │   ├── ffprobe
+        │   ├── bin/
+        │   └── lib/
+        └── evidence/
+            ├── audit.json
+            ├── config.h
+            ├── config_components.h
+            ├── configure-args.json
+            ├── dependency-report.json
+            ├── source-lock.json
+            ├── apt-packages.txt
+            ├── encoders.txt
+            ├── decoders.txt
+            ├── filters.txt
+            └── hwaccels.txt
+```
+
+```bash
+sha256sum -c kastix-ffmpeg.tar.gz.sha256
+mkdir kastix-ffmpeg
+tar -xzf kastix-ffmpeg.tar.gz -C kastix-ffmpeg
+./kastix-ffmpeg/bundle/ffmpeg -version
+./kastix-ffmpeg/bundle/ffmpeg -encoders
+./kastix-ffmpeg/bundle/ffmpeg -hwaccels
+```
+
+Run the wrappers in bundle/ so the loader can find bundled shared libraries. The bundle is dynamically linked against the Ubuntu 26.04 build environment ABI; it does **not** promise compatibility with Ubuntu 24.04 or older glibc. Vendor drivers, Vulkan/OpenCL ICDs, fonts and plugins are system resources. Compiled GPU support does not prove runtime operation.
+
+## Repository layout
+
+```text
+cmd/ffbuild/       Go CLI
+internal/studio/   Go orchestrator, TUI, archive and history
+config/            Release locks, source locks, profiles, recipes
+engine/build.py    Container-only dependency/FFmpeg build engine
+Dockerfile         Independent Linux toolchain/exporter
+install.sh         Host prerequisite bootstrap
+ffbuild            Launcher
+docs/              Installation, how-to, sources, validation, roadmap
+tests/             Dependency and strict audit tests
+.github/workflows/ CI and manual Docker qualification
+```
 
 ## Development
 
-The primary CLI is Bash 4+ with a Python 3.8+ standard-library helper for structured policy, evidence, and manifests. No third-party language package is required.
+```bash
+go mod download
+make lint test
+make build
+./ffbuild
+```
 
-~~~bash
-make test
-make lint
-./ffbuild plan --version 8.1 --os multi --arch both
-~~~
+Go >= 1.22, Python >= 3.12, Bash. Docker is unnecessary for unit tests. Release executables are optional and built from the Go source; bin/ is ignored in Git. Upstream sources are SHA-256 pinned. The Docker base tag and APT versions are not snapshot/digest pinned yet; resolved package versions are recorded in output evidence.
 
-The automated tests use a mock BtbN Git checkout and fake Docker executable. No real FFmpeg binary is produced by those tests.
+## Documentation
 
-## Acknowledgements
+- [Installation & troubleshooting](docs/INSTALL.md)
+- [Build how-to](docs/HOWTO.md)
+- [Hardware support](docs/HARDWARE.md)
+- [Upstream source catalog](docs/SOURCES.md)
+- [Validation and limitations](docs/VALIDATION.md)
+- [Roadmap](docs/ROADMAP.md)
 
-FFBuild Studio is an independent orchestration project inspired by BtbN's excellent [FFmpeg-Builds](https://github.com/FFmpeg-Builds/FFmpeg-Builds). It uses upstream source at runtime and does not vendor BtbN, FFmpeg, or third-party codec source in this repository. FFmpeg and its dependencies retain their own licenses and trademarks. The MIT license here applies to this orchestration code only.
+## License
 
-Developer: **Özgür Ulusoy** · [7byte.dev](https://7byte.dev/) · [@7byteDev](https://github.com/7byteDev)
+Orchestration code is MIT licensed. FFmpeg and upstream libraries retain their own terms and patent obligations. The project does not redistribute their source archives. NonFree build artifacts are not published by the qualification workflow.
+
+Copyright © 2026 Özgür Ulusoy / 7byte.dev.
+
+## Real terminal preview
+
+![Actual Go terminal rendering from the development host](docs/terminal-preview.png)
+
+The screenshot is rendered from the actual Go application's View with real host checks. CHECK REQUIRED is correct on the development host, which does not have Docker.

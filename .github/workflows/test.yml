@@ -1,0 +1,17 @@
+name: Test
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: make lint test build
+      - run: ./ffbuild plan --version 9.1 --profile full

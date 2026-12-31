@@ -1,13 +1,11 @@
 # Changelog
 
-## 0.1.0-alpha — 2026-12-31
+## 0.2.0-alpha — Independent engine
 
-- Initial open-source development release.
-- Multilingual menu (English, German, Turkish), prerequisite installer.
-- BtbN dynamic version discovery, matrix plan/audit/build, optional build name.
-- Strict 47-feature Full policy, ten hardware requirements, compiled evidence.
-- Optional reviewed overlays and pinned-source recipe generator.
-- Manifest, checksum, logs, history, failed-artifact quarantine.
-- Runtime inspection, opt-in GPU smoke test, native runtime qualification documentation.
-- Offline mock integration tests and CI.
-- Full upstream real-build and per-library qualification remain pending.
+- Go/Bubble Tea/Lip Gloss TUI and independent Docker build pipeline.
+- Optional compiled Linux host executables; source clone bootstrap.
+- Exactly three profiles: Essentials, Full, Full + NonFree.
+- Four locked FFmpeg releases; strict Full flags require 9.1.
+- Source recipes and package catalog for previously absent requirements.
+- Strict pre-/post-compile audit, fail-closed packaging, logs and checksums.
+- Linux AMD64-first qualification; other targets explicitly planned.

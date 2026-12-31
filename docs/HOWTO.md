@@ -1,78 +1,27 @@
-# How to build
+# Build how-to
 
-## Interactive flow
+1. Run ./install.sh or ./ffbuild.
+2. Choose English (default), Deutsch or Türkçe.
+3. Review real system checks; repair prerequisites if needed.
+4. Choose New FFmpeg Build.
+5. Select 9.1 for Full or Full + NonFree; older locked releases offered for Essentials.
+6. Select Linux, AMD64. Other targets are planned and disabled in this alpha.
+7. Choose one of the three profiles.
+8. Shared (default) or Static libav (only FFmpeg library linkage).
+9. Optional custom build name (press Enter for default name). Enter kastix-ffmpeg to produce kastix-ffmpeg.tar.gz.
+10. Keep debug symbols? No is default.
+11. Review the build plan; choose Yes to start. The TUI temporarily returns to the real terminal so Docker's actual progress is visible.
+12. Review result and history. PASS means compile-time capability checks and CPU smoke test passed, not physical GPU tests.
 
-1. Launch ./install.sh or ./ffbuild.
-2. Select English (default), Deutsch, Türkçe.
-3. System detection; installation if needed; verify Docker daemon and Buildx.
-4. Select **Create a new FFmpeg build**.
-5. Synchronize BtbN when needed. The wizard discovers release addins from that checkout.
-6. Choose FFmpeg branch (8.0 and newer), target operating system, architecture, profile and Static/Shared.
-7. Optional custom name. Press Enter to use the exact original BtbN artifact names.
-8. Choose whether to preserve debug symbols. ARM64 users may explicitly acknowledge documented limitations.
-9. Review the plan, confirm, compile and verify.
-10. Inspect the build logs, artifacts, SHA-256 file and JSON manifest.
+```bash
+./ffbuild --workspace /srv/ffmpeg-builds plan --version 9.1 --profile nonfree --name kastix-ffmpeg
+./ffbuild --workspace /srv/ffmpeg-builds build --version 9.1 --profile nonfree --name kastix-ffmpeg --jobs 4 --yes
+```
 
-Technical upstream logs and machine-readable report keys remain English in all locales. The principal menu, prompts and local status messages are localized.
+## Source updates
 
-## Batch build
+Release/source locks are explicit. Obtain releases from https://ffmpeg.org/releases/, verify publication/signature, compute SHA-256, inspect the actual configure flags and update config/releases.json. For source integrations, resolve official release and commit, download archive, compute SHA-256, review instructions, update config/source-lock.json. Run a real Docker qualification before publishing. No automatic source-updater is implemented in this alpha.
 
-Global options go before the command; build options go after it.
+## Cache
 
-~~~bash
-./ffbuild --lang en --workspace "$HOME/ffbuild-work" --yes \
-  build --version 8.1 --os multi --arch amd64 --profile essentials --link static
-~~~
-
-Use the actual version from ./ffbuild versions. master means a rolling development branch. The upstream BtbN checkout is recorded by commit. FFmpeg's resolved commit is captured after compilation; moving branches and dependency downloads are not guaranteed bit-reproducible.
-
-### Strict Full build
-
-~~~bash
-./ffbuild audit --version 8.1 --profile full
-./ffbuild --yes build --version 8.1 --profile full --overlay ./overlays
-~~~
-
-If the recipe audit lists missing dependencies, inspect upstream and add pinned, reviewed recipes. Do not simply pass extra configure flags when the library binary, headers and linker metadata are absent. --try-unverified-recipes permits a build attempt when static recipe scanning is uncertain. It **does not bypass post-build verification**.
-
-### Shared outputs
-
-~~~bash
-./ffbuild plan --version 8.1 --os windows --arch amd64 --profile full --link shared
-~~~
-
-### Custom names
-
-~~~bash
-# Default: unchanged BtbN archive name.
-./ffbuild --yes build --version 8.1 --profile essentials
-
-# Optional user-defined archive prefix and session name.
-./ffbuild --yes build --version 8.1 --profile essentials --name medusa-ffmpeg
-~~~
-
-No binary is renamed. A custom name is not an FFmpeg source version/patch; it is an artifact label.
-
-### Retry and cache
-
-./ffbuild history lists completed/failed manifests. ./ffbuild cache reports workspace size and Docker cache. BtbN's own Docker caching remains in control. Retry a failed job by creating a new isolated job directory; checkpoint/resume of partially compiled dependencies is not implemented. Global cache pruning is not provided.
-
-### Verify an artifact
-
-After extracting a trusted binary built for the local host:
-
-~~~bash
-./ffbuild inspect ./ffmpeg > ffmpeg-inventory.txt
-# Linux:
-cd /path/to/build/linux64-gpl && sha256sum -c SHA256SUMS
-~~~
-
-See [GPU.md](GPU.md) for physical smoke tests. A Windows or ARM64 artifact should be inspected on a compatible target machine (or separately configured runtime), not automatically invoked on an incompatible host.
-
-## Failure handling
-
-- Read build.log and evidence/recipe-audit.json.
-- A missing or disabled recipe blocks Full by default.
-- Unsupported upstream layout blocks the evidence adapter rather than skipping evidence.
-- A compiled failure records FAIL and quarantines any archive.
-- Release only a suitable manifest whose status and actual target test results you have reviewed.
+BuildKit caches completed layers and checksum-verified source archives. A failed build is not resumed at an arbitrary compiler instruction, but reruns reuse completed steps and downloads. Logs and artifact paths remain in session directories. Inspect Docker cache from the menu or docker system df.

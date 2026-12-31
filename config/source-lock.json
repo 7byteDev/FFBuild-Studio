@@ -1,0 +1,128 @@
+{
+  "libaribcaption": {
+    "repo": "https://github.com/xqq/libaribcaption",
+    "tag": "v1.1.2",
+    "commit": "c64c23b8905ba514b87c9789269e9f66f949ffe0",
+    "url": "https://codeload.github.com/xqq/libaribcaption/tar.gz/c64c23b8905ba514b87c9789269e9f66f949ffe0",
+    "sha256": "9f91ac8f677fb8b1a9a27a792f3bf0b3b8b5348f13a0c07d372d496e6cde9e6a"
+  },
+  "libastcenc": {
+    "repo": "https://github.com/ARM-software/astc-encoder",
+    "tag": "5.7.1",
+    "commit": "0affb51aaf0e0de3a8b038fa32487d59754a1eed",
+    "url": "https://codeload.github.com/ARM-software/astc-encoder/tar.gz/0affb51aaf0e0de3a8b038fa32487d59754a1eed",
+    "sha256": "2dab18a2d89609d45b83b0395b5b0865358edcf65dba440ff7ebb2c74909a682"
+  },
+  "libdavs2": {
+    "repo": "https://github.com/pkuvcl/davs2",
+    "tag": "1.7",
+    "commit": "b06d7585620f4e90a6d19a2926bb4e59793b8942",
+    "url": "https://codeload.github.com/pkuvcl/davs2/tar.gz/b06d7585620f4e90a6d19a2926bb4e59793b8942",
+    "sha256": "6fe95220dd00d3ca78a2f5dc2c2758a1ec27e44b20774642d3da67d2682001cd"
+  },
+  "libilbc": {
+    "repo": "https://github.com/TimothyGu/libilbc",
+    "tag": "v3.0.4",
+    "commit": "cd064edf2c6c104a4e1fd87b34fd24cfa6dbe401",
+    "url": "https://codeload.github.com/TimothyGu/libilbc/tar.gz/cd064edf2c6c104a4e1fd87b34fd24cfa6dbe401",
+    "sha256": "2408369f41cf564a8c5995491e8e6414b6494c257b642123b6684eac56975d00"
+  },
+  "liblcevc-dec": {
+    "repo": "https://github.com/v-novaltd/LCEVCdec",
+    "tag": "4.3.2",
+    "commit": "86aa4348d8418b04e25dba622bb74d57639a7dfb",
+    "url": "https://codeload.github.com/v-novaltd/LCEVCdec/tar.gz/86aa4348d8418b04e25dba622bb74d57639a7dfb",
+    "sha256": "a981a7414cf49618cabf45bf2b0524ba80c27c9ba8831c6fcee888361c5da051"
+  },
+  "liboapv": {
+    "repo": "https://github.com/AcademySoftwareFoundation/openapv",
+    "tag": "v1.1.4.0",
+    "commit": "c1d5c27c43b38345d9caa4fab23fb77384ec5179",
+    "url": "https://codeload.github.com/AcademySoftwareFoundation/openapv/tar.gz/c1d5c27c43b38345d9caa4fab23fb77384ec5179",
+    "sha256": "9e6b3f1521db4129443c3d36553c5d9e3993b93b24f3766ebc523260f7c2a086"
+  },
+  "libquirc": {
+    "repo": "https://github.com/dlbeer/quirc",
+    "tag": "v1.2",
+    "commit": "542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca",
+    "url": "https://codeload.github.com/dlbeer/quirc/tar.gz/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca",
+    "sha256": "bae99cf0debe866f2286f8491e39ab84e9187ba865d949f5616e36a560c791c6"
+  },
+  "libsvtjpegxs": {
+    "repo": "https://github.com/OpenVisualCloud/SVT-JPEG-XS",
+    "tag": "v0.10.0",
+    "commit": "01bc7cc7123d2e4a3e330632fabec873f3cee62b",
+    "url": "https://codeload.github.com/OpenVisualCloud/SVT-JPEG-XS/tar.gz/01bc7cc7123d2e4a3e330632fabec873f3cee62b",
+    "sha256": "687d8179ea8f5bade9589e23a4f1f8bf90e8c38623fdae4f0beb2d3d6c124e33"
+  },
+  "libuavs3d": {
+    "repo": "https://github.com/uavs3/uavs3d",
+    "tag": "1.2",
+    "commit": "0e20d2c291853f196c68922a264bcd8471d75b68",
+    "url": "https://codeload.github.com/uavs3/uavs3d/tar.gz/0e20d2c291853f196c68922a264bcd8471d75b68",
+    "sha256": "1c1eb778b6080bc01493180ea7ae671c6444ce3aa760b5d021ba882eb0f9e3a0"
+  },
+  "libvvenc": {
+    "repo": "https://github.com/fraunhoferhhi/vvenc",
+    "tag": "v1.14.0",
+    "commit": "9428ea8636ae7f443ecde89999d16b2dfc421524",
+    "url": "https://codeload.github.com/fraunhoferhhi/vvenc/tar.gz/9428ea8636ae7f443ecde89999d16b2dfc421524",
+    "sha256": "ff5fc731d0c19a129cbdb09a328ff1607b404dd4051742035d06d7c493aee9ae"
+  },
+  "libxavs2": {
+    "repo": "https://github.com/pkuvcl/xavs2",
+    "tag": "1.4",
+    "commit": "eae1e8b9d12468059bdd7dee893508e470fa83d8",
+    "url": "https://codeload.github.com/pkuvcl/xavs2/tar.gz/eae1e8b9d12468059bdd7dee893508e470fa83d8",
+    "sha256": "48d69abb070e6326b8894fd88f61d696eb6d4626cd052fecfeb36b4d528c270c"
+  },
+  "libxevd": {
+    "repo": "https://github.com/mpeg5/xevd",
+    "tag": "v0.8.0",
+    "commit": "8fa744e865e9bdb94a5d5da6a4ab18268cdc4bb4",
+    "url": "https://codeload.github.com/mpeg5/xevd/tar.gz/8fa744e865e9bdb94a5d5da6a4ab18268cdc4bb4",
+    "sha256": "7f1ba492190ef8f8c9d062f50f47bc472f4b8d37f847b78bea2eb5b24af35999"
+  },
+  "libxeve": {
+    "repo": "https://github.com/mpeg5/xeve",
+    "tag": "v0.7.1",
+    "commit": "fe229fec19e14907c60d65626ebd59f41517d9b3",
+    "url": "https://codeload.github.com/mpeg5/xeve/tar.gz/fe229fec19e14907c60d65626ebd59f41517d9b3",
+    "sha256": "466013086a955aca6a2e65f03cf2cf72c6cc4cef64db549ce89206305556312b"
+  },
+  "amf": {
+    "repo": "https://github.com/GPUOpen-LibrariesAndSDKs/AMF",
+    "tag": "v1.5.3",
+    "commit": "57ee0cfb0e1a08d9041f77435653794c1b012be0",
+    "url": "https://github.com/GPUOpen-LibrariesAndSDKs/AMF/releases/download/v1.5.3/AMF-headers-v1.5.3.tar.gz",
+    "sha256": "0f521ad98041f8001147cded4a660127f18b1c27a801a5cd691bda1fa48381be"
+  },
+  "ilbc-abseil": {
+    "repo": "https://github.com/abseil/abseil-cpp",
+    "tag": "submodule",
+    "commit": "1bae23e32ba1f1af7c7d1488a69a351ec96dc98d",
+    "url": "https://codeload.github.com/abseil/abseil-cpp/tar.gz/1bae23e32ba1f1af7c7d1488a69a351ec96dc98d",
+    "sha256": "6bb5efd152cbd3ac6d02eaa7a40ca5ff7a7fa4ef3b9e034381ac782c2a67b3da"
+  },
+  "fdk3": {
+    "repo": "https://github.com/mstorsjo/fdk-aac",
+    "tag": "v3.0.0",
+    "commit": "a68a51aa45d86a43c7b228e3d45624af09dcdd8d",
+    "url": "https://codeload.github.com/mstorsjo/fdk-aac/tar.gz/a68a51aa45d86a43c7b228e3d45624af09dcdd8d",
+    "sha256": "ac9682b35f6e5f75e1f008a5ba2636ba6c9c77c70b78377b53992559e8bda806"
+  },
+  "libmpeghdec": {
+    "repo": "https://github.com/Fraunhofer-IIS/mpeghdec",
+    "tag": "r4.0.1",
+    "commit": "4448b69738da2fa5f2f2f2b0ce29eea32509e046",
+    "url": "https://codeload.github.com/Fraunhofer-IIS/mpeghdec/tar.gz/4448b69738da2fa5f2f2f2b0ce29eea32509e046",
+    "sha256": "2bb89e29027f871e99a86f124ecd504d6dd77238093cc1efec370d6e2579ac11"
+  },
+  "nvcodec": {
+    "repo": "https://github.com/FFmpeg/nv-codec-headers",
+    "tag": "n12.1.14.0",
+    "commit": "1889e62e2d35ff7aa9baca2bceb14f053785e6f1",
+    "url": "https://codeload.github.com/FFmpeg/nv-codec-headers/tar.gz/1889e62e2d35ff7aa9baca2bceb14f053785e6f1",
+    "sha256": "e30d4791fd386de8b5c9f88dec781e546ec148b8808440dd421da5f26c2700ae"
+  }
+}
