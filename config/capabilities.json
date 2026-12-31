@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "essential": [
+    "libaom", "libass", "libfreetype", "libfribidi", "libharfbuzz", "libmp3lame",
+    "libopus", "libvorbis", "libx264", "libx265", "libvpx", "libwebp",
+    "libzimg", "libsrt", "libssh", "libdav1d", "libsvtav1"
+  ],
+  "full_additional": [
+    "chromaprint", "frei0r", "ladspa", "lcms2", "libaribb24", "libaribcaption",
+    "libastcenc", "libbluray", "libbs2b", "libcaca", "libcdio", "libcodec2",
+    "libdav1d", "libdavs2", "libdvdnav", "libdvdread", "libflite", "libilbc",
+    "libjxl", "liblc3", "liblcevc-dec", "liblensfun", "libmodplug", "libmysofa",
+    "liboapv", "libopencolorio", "libplacebo", "libqrencode", "libquirc",
+    "librabbitmq", "librav1e", "librist", "libshine", "libsnappy", "libsoxr",
+    "libsvtav1", "libsvtjpegxs", "libtwolame", "libuavs3d", "libvvenc",
+    "libxavs2", "libxevd", "libxeve", "libzvbi", "opencl", "vulkan", "whisper"
+  ],
+  "nonfree_additional": ["libfdk-aac"],
+  "hardware": ["amf", "cuda", "cuvid", "d3d11va", "d3d12va", "dxva2", "libvpl", "nvdec", "nvenc", "vaapi"],
+  "verification": {
+    "amf": ["CONFIG_AMF", "CONFIG_H264_AMF_ENCODER", "CONFIG_HEVC_AMF_ENCODER", "CONFIG_AV1_AMF_ENCODER"],
+    "cuda": ["CONFIG_CUDA"],
+    "cuvid": ["CONFIG_CUVID", "CONFIG_H264_CUVID_DECODER", "CONFIG_HEVC_CUVID_DECODER"],
+    "d3d11va": ["CONFIG_D3D11VA"],
+    "d3d12va": ["CONFIG_D3D12VA"],
+    "dxva2": ["CONFIG_DXVA2"],
+    "libvpl": ["CONFIG_LIBVPL", "CONFIG_H264_QSV_ENCODER", "CONFIG_HEVC_QSV_ENCODER", "CONFIG_AV1_QSV_ENCODER"],
+    "nvdec": ["CONFIG_NVDEC", "CONFIG_H264_NVDEC_HWACCEL", "CONFIG_HEVC_NVDEC_HWACCEL"],
+    "nvenc": ["CONFIG_NVENC", "CONFIG_H264_NVENC_ENCODER", "CONFIG_HEVC_NVENC_ENCODER", "CONFIG_AV1_NVENC_ENCODER"],
+    "vaapi": ["CONFIG_VAAPI", "CONFIG_H264_VAAPI_ENCODER", "CONFIG_HEVC_VAAPI_ENCODER"]
+  },
+  "platform_exceptions": {
+    "linux64": {
+      "d3d11va": "Windows Direct3D API",
+      "d3d12va": "Windows Direct3D API",
+      "dxva2": "Windows DirectX API"
+    },
+    "linuxarm64": {
+      "d3d11va": "Windows Direct3D API",
+      "d3d12va": "Windows Direct3D API",
+      "dxva2": "Windows DirectX API",
+      "libvpl": "Upstream recipe excludes ARM64; Intel GPU runtime target restriction",
+      "libdavs2": "Upstream documents broken AArch64 support",
+      "libxavs2": "Upstream documents broken AArch64 support",
+      "amf": "ARM64 AMD runtime support not established",
+      "cuda": "ARM64 NVIDIA SDK/toolchain support must be independently qualified",
+      "cuvid": "ARM64 NVIDIA SDK/toolchain support must be independently qualified",
+      "nvdec": "ARM64 NVIDIA SDK/toolchain support must be independently qualified",
+      "nvenc": "ARM64 NVIDIA SDK/toolchain support must be independently qualified",
+      "vaapi": "Upstream ARM64 VAAPI recipe compatibility requires qualification"
+    },
+    "winarm64": {
+      "libvpl": "Upstream oneVPL recipe excludes ARM64",
+      "libdavs2": "Upstream documents broken AArch64 support",
+      "libxavs2": "Upstream documents broken AArch64 support",
+      "amf": "ARM64 AMD runtime support not established",
+      "cuda": "Windows ARM64 NVIDIA SDK support requires qualification",
+      "cuvid": "Windows ARM64 NVIDIA SDK support requires qualification",
+      "nvenc": "Windows ARM64 NVIDIA SDK support requires qualification",
+      "nvdec": "Windows ARM64 NVIDIA SDK support requires qualification",
+      "vaapi": "Windows ARM64 VAAPI implementation requires qualification"
+    }
+  },
+  "intrinsic_platform_na": ["d3d11va", "d3d12va", "dxva2"],
+  "sample_audit": {
+    "reference": "https://github.com/BtbN/FFmpeg-Builds/issues/641",
+    "description": "Observed in user-supplied buildconf on BtbN issue, Windows x86_64 GPL n8.1.2, 2026-07-22. Historical sample, not a current upstream inventory.",
+    "enabled": ["chromaprint", "frei0r", "libaribb24", "libaribcaption", "libbluray", "libdav1d", "libdavs2", "libdvdnav", "libdvdread", "libjxl", "liblcevc-dec", "liboapv", "libplacebo", "librav1e", "librist", "libsnappy", "libsoxr", "libsvtav1", "libtwolame", "libuavs3d", "libvvenc", "libxavs2", "libzvbi", "opencl", "vulkan"],
+    "explicitly_disabled": ["whisper"]
+  }
+}

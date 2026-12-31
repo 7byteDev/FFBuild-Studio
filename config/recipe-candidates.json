@@ -1,0 +1,13 @@
+{
+  "notice": "Candidate source references, not certified BtbN integrations. No source is downloaded or enabled automatically. Select a release, verify source and pin its full Git commit, then generate and cross-build test a recipe. A library being listed here does not satisfy strict build validation.",
+  "candidates": [
+    {"feature":"lcms2","source":"https://github.com/mm2/Little-CMS.git","build_system":"autotools","notes":"Official project documents Autotools as fully supported; verify static pkg-config installation."},
+    {"feature":"libmysofa","source":"https://github.com/hoene/libmysofa.git","build_system":"cmake","notes":"Requires zlib; review test dependencies, packaged assets and cross-compilation."},
+    {"feature":"libcodec2","source":"https://github.com/drowe67/codec2.git","build_system":"cmake","notes":"Official documentation gives MinGW cross-compile example; verify native host-tool generation."},
+    {"feature":"libqrencode","source":"https://github.com/fukuchi/libqrencode.git","build_system":"cmake","notes":"Development repository; select stable release revision. Review PNG/tool settings."},
+    {"feature":"libquirc","source":"https://github.com/dlbeer/quirc.git","build_system":"custom-make","notes":"Custom BtbN recipe and pkg-config metadata may be required."},
+    {"feature":"liblensfun","source":"https://github.com/lensfun/lensfun.git","build_system":"cmake","notes":"Verify GLib and database installation; platform-specific dependencies."},
+    {"feature":"libastcenc","source":"https://github.com/ARM-software/astc-encoder.git","build_system":"cmake","notes":"FFmpeg wrapper requires appropriate library variant and headers; consult FFmpeg version docs."},
+    {"feature":"libopencolorio","source":"https://github.com/AcademySoftwareFoundation/OpenColorIO.git","build_system":"cmake","notes":"Requires matching FFmpeg version, dependencies and static link metadata."}
+  ]
+}

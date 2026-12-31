@@ -1,0 +1,17 @@
+.workspace/
+builds/
+artifacts/
+quarantine/
+upstream/
+.cache/
+*.tar.xz
+*.tar.gz
+*.zip
+*.7z
+*.log
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+.DS_Store

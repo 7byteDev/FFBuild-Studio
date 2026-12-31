@@ -1,0 +1,170 @@
+#!/usr/bin/env bash
+# FFBuild Studio - portable interactive CLI and non-interactive build runner.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+source "$ROOT/lib/i18n.sh"
+source "$ROOT/lib/ui.sh"
+source "$ROOT/lib/platform.sh"
+source "$ROOT/lib/core.sh"
+LANGUAGE=en; LANGUAGE_SPECIFIED=0
+setup_colors
+usage(){
+cat <<'HELP'
+FFBuild Studio · by 7byte.dev · v0.1.0-alpha
+
+Usage:
+  ./ffbuild [global options] [command] [build options]
+  ./install.sh [--lang en|de|tr] [--yes] [--no-launch]
+
+Commands:
+  menu (default)    Interactive build wizard
+  doctor            Detect host and verify dependencies
+  sync              Fetch official BtbN source
+  versions          List available upstream release branches (>=8.0)
+  plan              Print build matrix without executing Docker
+  audit             Inspect BtbN recipe coverage (no Docker build)
+  build             Compile and verify each selected job
+  history           List build manifests
+  cache             Report workspace / Docker cache usage
+  inspect           Inspect an explicitly selected compiled FFmpeg binary
+  sample-audit      Show the documented historical comparison
+  help              Show this help
+
+Global options (before command):
+  --lang en|de|tr           English default; interactive first screen offers choice.
+  --workspace PATH          Data/cache/artifacts directory
+  --upstream-dir PATH       Read-only local BtbN Git checkout
+  --ref REF                 Upstream ref for sync (default: master)
+  --yes                     Assume yes for explicit operation confirmations
+
+Build options (plan/audit/build):
+  --version 8.0|8.1|...|master   Required; discover with versions
+  --os linux|windows|multi      Default linux
+  --arch amd64|arm64|both        Default amd64
+  --profile essentials|full|nonfree|lgpl  Default full
+  --link static|shared           Default static
+  --name NAME                    Optional safe custom archive name; omitted = unchanged
+  --debug                        Include debug addin
+  --overlay PATH                 Explicit trusted local BtbN overlay
+  --allow-overlay-replace        Permit overlay replacement of upstream files
+  --allow-platform-exceptions    Explicitly allow documented ARM/platform limitations
+  --try-unverified-recipes       Allow uncertain recipe scan; NEVER skip compiled audit
+
+Example:
+  ./ffbuild --yes build --version 8.1 --os linux --arch amd64 --profile full
+  ./ffbuild plan --version 8.1 --os multi --arch both --profile full --name medusa-ffmpeg
+  ./ffbuild inspect /path/to/ffmpeg
+HELP
+}
+need_arg() { (($# >= 2)) || die "Missing argument for $1"; }
+while (($#)); do
+    case "$1" in
+      --lang) need_arg "$@"; LANGUAGE="$2"; LANGUAGE_SPECIFIED=1; shift 2;;
+      --workspace) need_arg "$@"; WORKSPACE="$2"; shift 2;;
+      --upstream-dir) need_arg "$@"; UPSTREAM_DIR="$2"; shift 2;;
+      --ref) need_arg "$@"; REF="$2"; shift 2;;
+      --yes) ASSUME_YES=1; shift;;
+      --version) echo "FFBuild Studio v0.1.0-alpha"; exit 0;;
+      --help|-h) usage; exit 0;;
+      *) break;;
+    esac
+done
+[[ "$LANGUAGE" =~ ^(en|de|tr)$ ]] || die "Invalid language (en/de/tr)"
+export LANGUAGE
+COMMAND="${1:-menu}"
+(($# == 0)) || shift
+if [[ "$COMMAND" == plan || "$COMMAND" == audit || "$COMMAND" == build ]]; then
+    while (($#)); do
+        case "$1" in
+          --version) need_arg "$@"; VERSION="$2"; shift 2;;
+          --os) need_arg "$@"; TARGET_OS="$2"; shift 2;;
+          --arch) need_arg "$@"; ARCH="$2"; shift 2;;
+          --profile) need_arg "$@"; PROFILE="$2"; shift 2;;
+          --link) need_arg "$@"; LINKAGE="$2"; shift 2;;
+          --name) need_arg "$@"; CUSTOM_NAME="$2"; shift 2;;
+          --debug) DEBUG=1; shift;;
+          --overlay) need_arg "$@"; OVERLAY_DIR="$2"; shift 2;;
+          --allow-overlay-replace) ALLOW_REPLACE=1; shift;;
+          --allow-platform-exceptions) ALLOW_EXCEPTIONS=1; shift;;
+          --try-unverified-recipes) TRY_RECIPES=1; shift;;
+          --help|-h) usage; exit 0;;
+          *) die "Unknown build option: $1";;
+        esac
+    done
+fi
+if [[ -n "$UPSTREAM_DIR" ]]; then UPSTREAM_DIR=$(cd "$UPSTREAM_DIR" && pwd -P) || die "Invalid upstream path"; fi
+if [[ -n "$OVERLAY_DIR" ]]; then OVERLAY_DIR=$(cd "$OVERLAY_DIR" && pwd -P) || die "Invalid overlay path"; fi
+wizard() {
+    ensure_source || return 1
+    local -a versions=()
+    mapfile -t versions < <(available_versions)
+    versions+=(master)
+    choose "$(msg version)" "${versions[@]}" || return 1
+    VERSION="${versions[$((CHOICE-1))]}"
+    choose "$(msg target)" Linux Windows "$(msg all)" || return 1
+    case "$CHOICE" in 1) TARGET_OS=linux;; 2) TARGET_OS=windows;; 3) TARGET_OS=multi;; esac
+    choose "$(msg arch)" "AMD64 (x86_64)" "ARM64 (AArch64)" "$(msg all)" || return 1
+    case "$CHOICE" in 1) ARCH=amd64;; 2) ARCH=arm64;; 3) ARCH=both;; esac
+    choose "$(msg profile)" "$(msg essentials)" "$(msg full)" "$(msg nonfree)" "$(msg lgpl)" || return 1
+    case "$CHOICE" in 1) PROFILE=essentials;; 2) PROFILE=full;; 3) PROFILE=nonfree;; 4) PROFILE=lgpl;; esac
+    choose "$(msg link)" "$(msg static)" "$(msg shared)" || return 1
+    [[ "$CHOICE" == 1 ]] && LINKAGE=static || LINKAGE=shared
+    while true; do
+        read -r -p "$(msg custom) > " CUSTOM_NAME || return 1
+        valid_name "$CUSTOM_NAME" && break
+        warn "$(msg invalid)"
+    done
+    DEBUG=0; if confirm "$(msg debug)" no; then DEBUG=1; fi
+    ALLOW_EXCEPTIONS=0
+    if [[ "$ARCH" != amd64 ]] && confirm "$(msg exceptions)" no; then ALLOW_EXCEPTIONS=1; fi
+    printf '%s\n' "$(msg strict)"
+    if [[ -d "$ROOT/overlays/scripts.d" ]] && compgen -G "$ROOT/overlays/scripts.d/*.sh" >/dev/null; then
+        # The distributed overlay directory is inactive unless the user reviews and selects it.
+        if confirm "Apply local reviewed overlays from this repository?" no; then OVERLAY_DIR="$ROOT/overlays"; fi
+    fi
+    build_jobs
+}
+menu(){
+    logo
+    if ((LANGUAGE_SPECIFIED == 0)); then
+        [[ -t 0 ]] || { err "Non-interactive input: specify a command and --lang"; return 1; }
+        choose_language || return 1
+    fi
+    mkdir_workspace
+    if ! doctor; then
+        if confirm "$(msg install)" yes; then
+            local -a install_args=(--lang "$LANGUAGE" --no-launch)
+            ((ASSUME_YES)) && install_args+=(--yes)
+            bash "$ROOT/install.sh" "${install_args[@]}" || return 1
+        else return 1; fi
+    fi
+    while true; do
+        choose "$(msg menu)" "$(msg new)" "$(msg doctor)" "$(msg sync)" "$(msg audit)" "$(msg history)" "$(msg cache)" "$(msg language_change)" "$(msg quit)" || return 0
+        case "$CHOICE" in
+          1) wizard || warn "$(msg failed)";;
+          2) doctor || true;;
+          3) sync_upstream || true;;
+          4) python3 "$ROOT/tools/capabilities.py" list --profile full; python3 "$ROOT/tools/capabilities.py" sample;;
+          5) show_history;;
+          6) cache_info;;
+          7) choose_language || return 0;;
+          8) return 0;;
+        esac
+        read -r -p "$(msg press)" _ || return 0
+    done
+}
+case "$COMMAND" in
+  menu) menu;;
+  doctor) mkdir_workspace; doctor;;
+  sync) sync_upstream;;
+  versions) mkdir_workspace; ensure_source; available_versions;;
+  plan) print_plan;;
+  audit) mkdir_workspace; audit_jobs;;
+  build) build_jobs;;
+  history) show_history;;
+  cache) cache_info;;
+  sample-audit) python3 "$ROOT/tools/capabilities.py" sample;;
+  inspect) (($# == 1)) || die "inspect requires binary path"; exec bash "$ROOT/bin/inspect-ffmpeg" "$1";;
+  help|--help|-h) usage;;
+  *) usage; die "Unknown command: $COMMAND";;
+esac

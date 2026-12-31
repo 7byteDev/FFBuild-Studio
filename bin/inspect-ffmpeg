@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Runtime inventory for a binary explicitly selected by the user.
+set -euo pipefail
+if (($# != 1)); then echo "Usage: inspect-ffmpeg /path/to/ffmpeg" >&2; exit 2; fi
+binary="$1"
+if [[ "$binary" != */* ]]; then binary=$(command -v "$binary"); fi
+[[ -x "$binary" ]] || { echo "Not executable: $binary" >&2; exit 1; }
+for arg in -version -buildconf -hwaccels -encoders -decoders -filters -formats -protocols; do
+    printf '\n========== %s ==========\n' "$arg"
+    "$binary" -hide_banner "$arg"
+done
